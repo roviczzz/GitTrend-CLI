@@ -28,11 +28,12 @@ def _github_payload(items: list[dict[str, object]]) -> dict[str, object]:
 def test_cli_help(flag: str) -> None:
     result = runner.invoke(app, [flag])
     assert result.exit_code == 0
-    assert "--duration" in result.stdout
-    assert "--limit" in result.stdout
-    assert "--json" in result.stdout
-    assert "Credits: Built by rovic" in result.stdout
-    assert "--version" in result.stdout
+    output = ANSI_ESCAPE_RE.sub("", result.stdout)
+    assert "--duration" in output
+    assert "--limit" in output
+    assert "--json" in output
+    assert "Credits: Built by rovic" in output
+    assert "--version" in output
 
 
 @pytest.mark.parametrize("flag", ["--version", "-V"])
