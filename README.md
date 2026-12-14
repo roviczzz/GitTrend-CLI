@@ -65,6 +65,12 @@ tr --duration day --limit 5 --json
 tr -d year -l 10 --json | jq '.[].full_name'
 ```
 
+## How it works
+
+1. **CLI validation (`cli.py`).** Typer validates `--duration`, `--limit` (`1` to `100`), and `--json` before any network call. Invalid arguments print an error to `stderr` and exit with code `2`.
+2. **GitHub API query (`client.py`).** The client computes a UTC cutoff date (`1`, `7`, `30`, or `365` days ago) and sends an unauthenticated `httpx.get` request to `https://api.github.com/search/repositories` sorted by stars descending. HTTP `403`/`429` rate limits, `4xx`/`5xx` errors, malformed JSON, and network timeouts raise typed domain exceptions that `cli.py` prints to `stderr` with exit code `1`.
+3. **Output rendering (`formatter.py`).** Default table mode renders a Rich table with the UTC date range under the title and clickable OSC 8 repository links. `--json` writes a clean UTF-8 JSON array to `stdout` with no ANSI escape codes.
+
 ## Development and testing
 
 All tests run offline using `respx` and `typer.testing.CliRunner`:
