@@ -1,4 +1,4 @@
-# Github-Trend-CLI (`tr`)
+# GitTrend (`gt`)
 
 A command-line tool that queries the GitHub REST API for trending public repositories and renders them as a terminal table or JSON. It does not require GitHub authentication.
 
@@ -36,7 +36,7 @@ pip install -e ".[dev]"
 ## Usage
 
 ```text
-tr [OPTIONS]
+gt [OPTIONS]
 ```
 
 ### Options
@@ -53,16 +53,16 @@ tr [OPTIONS]
 
 ```bash
 # Default: top 10 repositories from the past week
-tr
+gt
 
 # Top 20 repositories from the past month
-tr --duration month --limit 20
+gt --duration month --limit 20
 
 # Top 5 repositories from the past day as JSON
-tr --duration day --limit 5 --json
+gt --duration day --limit 5 --json
 
 # Pipe JSON output into jq
-tr -d year -l 10 --json | jq '.[].full_name'
+gt -d year -l 10 --json | jq '.[].full_name'
 ```
 
 ## How it works
@@ -84,3 +84,7 @@ pytest
 - [Product specification](docs/spec.md)
 - [Architecture specification](docs/architecture.md)
 - [GitHub REST API integration](docs/api.md)
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.

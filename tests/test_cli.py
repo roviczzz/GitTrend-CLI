@@ -8,9 +8,9 @@ import pytest
 import respx
 from typer.testing import CliRunner
 
-from trending_repos import __version__
-from trending_repos.cli import app
-from trending_repos.client import GITHUB_SEARCH_URL
+from gittrend import __version__
+from gittrend.cli import app
+from gittrend.client import GITHUB_SEARCH_URL
 
 runner = CliRunner()
 ANSI_ESCAPE_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
@@ -40,7 +40,7 @@ def test_cli_help(flag: str) -> None:
 def test_cli_version(flag: str) -> None:
     result = runner.invoke(app, [flag])
     assert result.exit_code == 0
-    assert result.stdout.strip() == f"tr {__version__}"
+    assert result.stdout.strip() == f"gt {__version__}"
 
 
 @respx.mock

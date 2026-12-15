@@ -7,15 +7,15 @@ import httpx
 import pytest
 import respx
 
-from trending_repos import __version__
-from trending_repos.client import (
+from gittrend import __version__
+from gittrend.client import (
     GITHUB_SEARCH_URL,
     build_headers,
     compute_cutoff_date,
     fetch_trending,
 )
-from trending_repos.exceptions import ApiError, NetworkError, RateLimitError
-from trending_repos.models import Duration, Repository
+from gittrend.exceptions import ApiError, NetworkError, RateLimitError
+from gittrend.models import Duration, Repository
 
 
 @pytest.mark.parametrize(
@@ -42,7 +42,7 @@ def test_build_headers() -> None:
     assert headers == {
         "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
-        "User-Agent": f"trending-repos-cli/{__version__}",
+        "User-Agent": f"gittrend-cli/{__version__}",
     }
 
 
@@ -86,7 +86,7 @@ def test_fetch_trending_success_and_null_fields() -> None:
     assert request.url.params["per_page"] == "10"
     assert request.headers["Accept"] == "application/vnd.github+json"
     assert request.headers["X-GitHub-Api-Version"] == "2022-11-28"
-    assert request.headers["User-Agent"] == f"trending-repos-cli/{__version__}"
+    assert request.headers["User-Agent"] == f"gittrend-cli/{__version__}"
     assert "Authorization" not in request.headers
 
     assert repos == [

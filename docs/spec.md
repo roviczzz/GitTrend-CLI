@@ -2,7 +2,7 @@
 
 ## Overview
 
-`tr` is a command-line tool that queries the GitHub REST API for trending public repositories and prints them in a readable terminal table or as JSON.
+`gt` is a command-line tool that queries the GitHub REST API for trending public repositories and prints them in a readable terminal table or as JSON.
 
 Users specify a time window (`day`, `week`, `month`, or `year`) and a result limit. It does not require GitHub authentication.
 
@@ -14,7 +14,7 @@ Users specify a time window (`day`, `week`, `month`, or `year`) and a result lim
 - Render clear, colorized terminal tables by default via `rich`.
 - Support machine-readable JSON output via `--json` for shell pipelines and scripting.
 - Handle invalid inputs, network failures, and GitHub API rate limits with clear messages and predictable exit codes.
-- Install as a standalone CLI command (`tr`) via `pyproject.toml`.
+- Install as a standalone CLI command (`gt`) via `pyproject.toml`.
 
 ### Non-goals
 
@@ -25,7 +25,7 @@ Users specify a time window (`day`, `week`, `month`, or `year`) and a result lim
 ## CLI interface
 
 ```text
-tr [OPTIONS]
+gt [OPTIONS]
 ```
 
 ### Options
@@ -127,16 +127,16 @@ pip install -e ".[dev]"
 
 ```bash
 # Default: top 10 repositories from the past week
-tr
+gt
 
 # Top 20 repositories from the past month
-tr --duration month --limit 20
+gt --duration month --limit 20
 
 # Top 5 repositories from the past day as JSON
-tr --duration day --limit 5 --json
+gt --duration day --limit 5 --json
 
 # Pipe JSON output into jq
-tr -d year -l 10 --json | jq '.[].full_name'
+gt -d year -l 10 --json | jq '.[].full_name'
 ```
 
 ## Related documents

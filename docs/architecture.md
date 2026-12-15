@@ -8,19 +8,19 @@
 | CLI Framework | `typer` | Type-hint driven argument parsing, automatic `--help`, built on Click. |
 | Terminal UI | `rich` | Clean tables, color styling, automatic width wrapping, and stderr console support. |
 | HTTP Client | `httpx` | Synchronous API with explicit timeouts, clean exception hierarchy, easy mocking. |
-| Packaging | `pyproject.toml` (`hatchling`) | Standard PEP 621 metadata and console script entry point (`tr`). |
+| Packaging | `pyproject.toml` (`hatchling`) | Standard PEP 621 metadata and console script entry point (`gt`). |
 | Testing | `pytest` + `respx` | Deterministic HTTP mocking for `httpx` and `typer.testing.CliRunner` for CLI tests. |
 
 ## Project layout
 
 ```text
-Github-Trend-CLI/
+GitTrend/
 ├── docs/
 │   ├── spec.md
 │   ├── architecture.md
 │   └── api.md
 ├── src/
-│   └── trending_repos/
+│   └── gittrend/
 │       ├── __init__.py       # Package version (__version__)
 │       ├── cli.py            # Typer entrypoint, argument parsing, exit code mapping
 │       ├── models.py         # Duration enum and immutable Repository dataclass
@@ -62,7 +62,7 @@ flowchart LR
 
 ```toml
 [project.scripts]
-tr = "trending_repos.cli:app"
+gt = "gittrend.cli:app"
 ```
 
 ## Testing strategy

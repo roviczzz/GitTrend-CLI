@@ -9,8 +9,8 @@ from rich.style import Style
 from rich.table import Table
 from rich.text import Text
 
-from trending_repos.client import compute_cutoff_date
-from trending_repos.models import Duration, Repository
+from gittrend.client import compute_cutoff_date
+from gittrend.models import Duration, Repository
 
 MAX_DESCRIPTION_LENGTH = 80
 EMPTY_RESULTS_MESSAGE = "No trending repositories found for the selected duration."
@@ -48,7 +48,7 @@ def build_table(
         f"Trending GitHub Repositories (Past {duration.value}, top {limit})\n"
         f"{start_date.isoformat()} to {end_date.isoformat()} UTC"
     )
-    table = Table(title=title)
+    table = Table(title=title, leading=1)
     table.add_column("#", justify="right", no_wrap=True)
     table.add_column("Repository", style="bold cyan", no_wrap=True)
     table.add_column("Stars", justify="right", style="yellow", no_wrap=True)
