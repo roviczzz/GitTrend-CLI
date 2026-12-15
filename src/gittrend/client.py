@@ -5,9 +5,9 @@ from email.utils import parsedate_to_datetime
 
 import httpx
 
-from trending_repos import __version__
-from trending_repos.exceptions import ApiError, NetworkError, RateLimitError
-from trending_repos.models import Duration, Repository
+from gittrend import __version__
+from gittrend.exceptions import ApiError, NetworkError, RateLimitError
+from gittrend.models import Duration, Repository
 
 GITHUB_SEARCH_URL = "https://api.github.com/search/repositories"
 GITHUB_API_VERSION = "2022-11-28"
@@ -31,7 +31,7 @@ def build_headers() -> dict[str, str]:
     return {
         "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": GITHUB_API_VERSION,
-        "User-Agent": f"trending-repos-cli/{__version__}",
+        "User-Agent": f"gittrend-cli/{__version__}",
     }
 
 

@@ -7,14 +7,14 @@ import re
 
 from rich.console import Console
 
-from trending_repos.formatter import (
+from gittrend.formatter import (
     EMPTY_RESULTS_MESSAGE,
     build_table,
     format_description,
     format_json,
     render_table,
 )
-from trending_repos.models import Duration, Repository
+from gittrend.models import Duration, Repository
 
 ANSI_ESCAPE_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 
@@ -68,6 +68,7 @@ def test_build_table_columns_and_styles() -> None:
         "Language",
         "Description",
     ]
+    assert table.leading == 1
     assert table.columns[0].justify == "right"
     assert table.columns[1].style == "bold cyan"
     assert table.columns[2].justify == "right"

@@ -35,7 +35,7 @@ Cutoff dates are computed from `datetime.now(datetime.UTC).date()`:
 ```http
 Accept: application/vnd.github+json
 X-GitHub-Api-Version: 2022-11-28
-User-Agent: trending-repos-cli/<version>
+User-Agent: gittrend-cli/<version>
 ```
 
 ### Timeouts

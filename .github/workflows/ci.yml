@@ -40,5 +40,5 @@ jobs:
 
       - name: Smoke test CLI entry point
         run: |
-          uv run tr --version
-          uv run tr --help
+          uv run gt --version
+          uv run gt --help

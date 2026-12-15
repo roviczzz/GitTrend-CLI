@@ -1,4 +1,4 @@
-"""Typer CLI entrypoint for tr."""
+"""Typer CLI entrypoint for gt."""
 
 from datetime import UTC, datetime
 import sys
@@ -7,11 +7,11 @@ from typing import Annotated
 from rich.console import Console
 import typer
 
-from trending_repos import __version__
-from trending_repos.client import fetch_trending
-from trending_repos.exceptions import TrendingReposError
-from trending_repos.formatter import format_json, render_table
-from trending_repos.models import Duration
+from gittrend import __version__
+from gittrend.client import fetch_trending
+from gittrend.exceptions import GitTrendError
+from gittrend.formatter import format_json, render_table
+from gittrend.models import Duration
 
 app = typer.Typer(
     add_completion=False,
@@ -21,7 +21,7 @@ app = typer.Typer(
 
 def _version_callback(value: bool) -> None:
     if value:
-        typer.echo(f"tr {__version__}")
+        typer.echo(f"gt {__version__}")
         raise typer.Exit(code=0)
 
 
@@ -36,7 +36,7 @@ def _write_utf8_stdout(content: str) -> None:
 
 
 @app.command(
-    name="tr",
+    name="gt",
     epilog="Credits: Built by rovic with Python, Typer, Rich, and HTTPX. Powered by the GitHub REST API.",
 )
 def main(
@@ -83,7 +83,7 @@ def main(
     today = datetime.now(UTC).date()
     try:
         repositories = fetch_trending(duration=duration, limit=limit, today=today)
-    except TrendingReposError as exc:
+    except GitTrendError as exc:
         Console(stderr=True).print(
             str(exc),
             style="bold red",
