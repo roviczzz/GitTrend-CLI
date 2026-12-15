@@ -2,7 +2,7 @@
 
 A command-line tool that queries the GitHub REST API for trending public repositories and renders them as a terminal table or JSON. It does not require GitHub authentication.
 
-<img width="1151" height="919" alt="{A208A465-2638-4AE8-BABC-3F7CC59F33C7}" src="https://github.com/user-attachments/assets/54fc8b82-766e-43d8-930b-e27a28f90b13" />
+![Uploading {33E10F45-CE29-4D72-982B-EDC94A9B521B}.png…]()
 
 
 ## Prerequisites
